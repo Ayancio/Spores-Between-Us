@@ -1,0 +1,345 @@
+*
+{
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 0;
+    margin: 0;
+}
+body
+{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    color: #e6e6e6;
+    background-color: #0d1117;
+
+}
+
+/*PARTE DE ARRIBA*/
+header
+{
+    display: flex;
+    background-color: #324663;
+    color: white;
+    justify-content: space-between;
+    flex-direction: row; /* invierte orden*/
+    align-items: center;
+    padding: 15px 2%;
+    position: relative;
+    z-index: 1;/*Para que vaya para arriba del todo, cuanto más grande el numero más arriba va*/
+}
+
+    /*LOGO*/
+.logo
+{
+    align-items: center;
+    display: flex;        
+    height: 70px;
+        
+}
+.logo img 
+{
+    
+    height:70px;
+    width:auto;
+    object-fit:contain;
+     
+}
+
+/*HAMBURGUESA*/
+.mainMenu
+{
+    display: flex;
+    list-style: none;
+}
+.downMenu li
+{
+    position: relative;
+}
+.downMenu a
+{
+    color: #e6e6e6;
+    font-weight: bold;
+    display: block;
+    padding: 15px 25px;
+    text-decoration: none;
+    transition: background 0.5s;
+}
+.downMenu a:hover 
+{
+    background: #192e49;
+}
+.hasSubMenu:hover
+{
+    background: #192e49;
+}
+.hasSubMenu:hover .subMenu
+{
+    background: #192e49;
+}
+.subMenu
+{
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0s ease 0.3s;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #192e49;
+    min-width: 142px;
+    list-style: none;
+    box-shadow: 0 5px 15 #333;
+}
+.hasSubMenu:hover .subMenu
+{
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease, visibility 0s ease 0s;
+
+}
+.subMenu li a
+{
+    list-style: none;
+    padding: 10px 15px;
+    border-top: 1px solid #0b141f;
+}
+.subMenu a:hover
+{
+    background-color: #4e7bb1;
+}
+
+/*BODY*/
+main
+{
+    padding: 50px 5%;
+    flex:1;
+    padding: 50px 5%;     
+}
+.containerUno
+{
+    display: flex;
+    height: auto;
+    align-items: center;
+    gap: 4rem; /*Para separar*/
+}
+.texto
+{
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 2rem; /*Para separar*/
+    flex-direction: column;
+}
+.sinopsis, .autor
+{
+    flex: 1;
+    min-width: 90px;
+}
+.portada
+{
+    flex: 1;
+    min-width: 90px;   
+}
+.portada img
+{
+    width:100%;
+    max-width:500px;
+    display:block;
+    margin:auto;
+}
+
+/*ADRIÁN*/
+.principal
+{
+    display: grid;
+    grid-template-columns: 35% 60%;
+    grid-template-rows: auto auto auto;
+    gap: 0;
+    width: 100%;
+}
+
+.principalInfo
+{
+    display:grid;
+    grid-template-rows:auto auto auto;
+}
+
+.imagen
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.imagen img
+{
+    width:100%;
+    height:auto;
+    object-fit:cover;
+}
+
+.general p
+{
+    margin:5px 0;
+}
+
+.secondaryInfo
+{
+    display:grid;
+    grid-template-rows:auto auto auto;
+}
+
+.likes, .dislikes
+{
+    padding: 15px;
+}
+
+.personality
+{
+    margin-top: 30px;
+    padding: 15px;
+}
+
+
+
+
+/*FOOTER*/
+footer
+{
+    background-color: #324663;
+    color: #fff;
+    text-align: center;
+    padding: 5px;
+    margin-top: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    
+}
+footer div
+{
+    flex: 1;
+}
+footer img
+{
+    border-radius: 80%;
+    width: 40px;
+    height: auto;
+}
+
+/*Meida*/
+
+
+@media screen and (max-width:768px){
+
+header
+{
+    flex-direction:column;
+}
+
+.mainMenu
+{
+    flex-direction:column;
+    width:100%;
+}
+
+.mainMenu li
+{
+    text-align:center;
+}
+
+.containerUno
+{
+    flex-direction:column;
+}
+
+.texto
+{
+    text-align:center;
+}
+
+.portada img
+{
+    width:100%;
+    max-width:350px;
+}
+
+.principales
+{
+    gap:20px;
+}
+
+.pj
+{
+    width:170px;
+}
+
+.pj img
+{
+    height:220px;
+}
+
+
+footer
+{
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+footer div
+{
+    flex:none;
+}
+
+.principal
+{
+        display: flex;
+        flex-direction: column;
+}
+
+    .principalInfo
+    {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .secondaryInfo
+    {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .imagen
+    {
+        padding: 10px;
+    }
+
+    .imagen img
+    {
+        max-width: 350px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .general
+    {
+        padding: 15px;
+    }
+
+    .general p
+    {
+        font-size: 0.95rem;
+    }
+
+.personality, .likes, .dislikes
+    {
+        padding: 15px;
+    }
+
+.personality h3, .likes h3, .dislikes h3
+    {
+        font-size: 1.5rem;
+    }
+}
